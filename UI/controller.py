@@ -24,7 +24,8 @@ class Controller:
 
         # costruisce il grafo con il model
         self._model.build_graph(year_n)
-
+        self._view.dd_stazione.disabled = False
+        self._view.pulsante_raggiungibili.disabled = False
         # aggiorna l'area risultati
         self._view.lista_visualizzazione.controls.clear()
         num_cc = self._model.get_num_connected_components()
