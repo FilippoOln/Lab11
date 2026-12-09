@@ -32,9 +32,9 @@ class Model:
             end_station = self._nodes[id_s2]
             self.G.add_edge(start_station, end_station)
 
-
-        #nx.draw(self.G, with_labels=True)
-        #plt.show()
+        pos = nx.circular_layout(self.G)
+        nx.draw(self.G, pos, with_labels=True)
+        plt.show()
 
 
     def get_nodes(self):
@@ -128,3 +128,6 @@ class Model:
         tree = nx.dfs_tree(self.G, start)
         reachable_nodes = [station for station in tree if station != start]
         return reachable_nodes
+
+
+
